@@ -1,0 +1,278 @@
+﻿@model PortFolio.Models.ViewModel.PortfolioViewModel
+@{
+    ViewData["Title"] = "Ameer Maavia - Software Engineer";
+}
+
+<section class="hero-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <div class="row align-items-center min-vh-30">
+            <div class="col-lg-6 text-white">
+                <h1 class="display-4 fw-bold">Ameer Maavia</h1>
+                <h2 class="h3 mb-4">Software Engineer | Backend Developer</h2>
+                <p class="lead mb-4">Developing With a Passion While Exploring The World of .NET</p>
+                <p class="mb-4">Specializing in .NET backend development with expertise in XAF, ABP.IO and scalable enterprise solutions.</p>
+                <div class="d-flex gap-3 mb-4">
+                    <a href="#contact" class="btn btn-light btn-lg">
+                        <i class="fas fa-envelope me-2"></i>Contact Me
+                    </a>
+                    <a href="@Url.Action("Portfolio")" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-project-diagram me-2"></i>View Projects
+                    </a>
+                </div>
+                <div class="contact-info">
+                    <p><i class="fas fa-phone me-2"></i> 03066505946</p>
+                    <p><i class="fas fa-envelope me-2"></i> amaavia302@gmail.com</p>
+                    <p><i class="fab fa-linkedin me-2"></i> linkedin.com/in/ameer-maavia</p>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="profile-illustration">
+                    <i class="fas fa-laptop-code fa-10x text-white opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Overview -->
+<section id="skills" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Technical Expertise</h2>
+        <div class="row">
+            <div class="col-md-3 col-6 text-center mb-4">
+                <div class="skill-icon p-4 rounded-circle bg-primary d-inline-block mb-3">
+                    <i class="fas fa-code fa-3x text-white"></i>
+                </div>
+                <h5>.NET Development</h5>
+            </div>
+            <div class="col-md-3 col-6 text-center mb-4">
+                <div class="skill-icon p-4 rounded-circle bg-success d-inline-block mb-3">
+                    <i class="fas fa-database fa-3x text-white"></i>
+                </div>
+                <h5>Database Design</h5>
+            </div>
+            <div class="col-md-3 col-6 text-center mb-4">
+                <div class="skill-icon p-4 rounded-circle bg-info d-inline-block mb-3">
+                    <i class="fas fa-cloud fa-3x text-white"></i>
+                </div>
+                <h5>Cloud & DevOps</h5>
+            </div>
+            <div class="col-md-3 col-6 text-center mb-4">
+                <div class="skill-icon p-4 rounded-circle bg-warning d-inline-block mb-3">
+                    <i class="fas fa-cogs fa-3x text-white"></i>
+                </div>
+                <h5>Enterprise Apps</h5>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Work Experience -->
+<section id="experience" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Recent Work Experience</h2>
+        <div class="row">
+            @foreach (var experience in Model.WorkExperiences)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title text-primary">@experience.Title</h5>
+                                <span class="badge bg-secondary">@experience.Period</span>
+                            </div>
+                            <h6 class="card-subtitle mb-3 text-muted">
+                                <i class="fas fa-building me-1"></i>@experience.Company
+                            </h6>
+                            <p class="card-text">@experience.Description</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="text-center mt-4">
+            <a href="@Url.Action("WorkExperience")" class="btn btn-outline-primary">
+                View Full Work History <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects -->
+<section id="portfolio" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Featured Projects</h2>
+        <div class="row">
+            @foreach (var item in Model.PortfolioItems)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-img-top portfolio-img" style="height: 200px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <div class="h-100 d-flex align-items-center justify-content-center">
+                                <i class="fas fa-project-diagram fa-5x text-white opacity-75"></i>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">@item.Title</h5>
+                            <span class="badge bg-primary mb-2">@item.Category</span>
+                            <p class="card-text">@(item.Description.Length > 150 ? item.Description.Substring(0, 150) + "..." : item.Description)</p>
+                            <div class="mb-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-code me-1"></i>@item.Technologies
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="text-center mt-4">
+            <a href="@Url.Action("Portfolio")" class="btn btn-primary">
+                View All Projects <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="testimonials" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">What People Say</h2>
+        <div class="row justify-content-center">
+            @foreach (var testimonial in Model.Testimonials)
+            {
+                <div class="col-md-8">
+                    <div class="testimonial-card p-5 text-center">
+                        <i class="fas fa-quote-left fa-3x text-primary mb-4"></i>
+                        <p class="fs-5 fst-italic mb-4">"@testimonial.Feedback"</p>
+                        <div class="client-info">
+                            <h5 class="mb-1">@testimonial.Name</h5>
+                            <p class="text-muted mb-0">@testimonial.Position</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+@* <section id="contact" class="py-5 bg-dark text-white">
+    <div class="container">
+        <h2 class="text-center mb-5">Get In Touch</h2>
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="contact-card p-4 text-center h-100">
+                    <div class="contact-icon mb-3">
+                        <i class="fas fa-phone fa-3x"></i>
+                    </div>
+                    <h5>Phone</h5>
+                    <p>03066505946</p>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <div class="contact-card p-4 text-center h-100">
+                    <div class="contact-icon mb-3">
+                        <i class="fas fa-envelope fa-3x"></i>
+                    </div>
+                    <h5>Email</h5>
+                    <p>amaavia302@gmail.com</p>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <div class="contact-card p-4 text-center h-100">
+                    <div class="contact-icon mb-3">
+                        <i class="fab fa-linkedin fa-3x"></i>
+                    </div>
+                    <h5>LinkedIn</h5>
+                    <p>linkedin.com/in/ameer-maavia</p>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-md-8 mx-auto">
+                <form method="post" asp-controller="Home" asp-action="Contact" class="contact-form">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <input type="text" class="form-control" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <input type="email" class="form-control" name="email" placeholder="Your Email" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <textarea class="form-control" name="message" rows="4" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section> *@
+
+<style>
+    .hero-section {
+        color: white;
+        padding: 100px 0;
+    }
+
+    .min-vh-80 {
+        min-height: 80vh;
+    }
+
+    .skill-icon {
+        transition: transform 0.3s ease;
+    }
+
+        .skill-icon:hover {
+            transform: translateY(-10px);
+        }
+
+    .portfolio-img {
+        border-radius: 8px 8px 0 0;
+        overflow: hidden;
+    }
+
+    .testimonial-card {
+        background: white;
+        color: #333;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .contact-card {
+        background: rgba(255,255,255,0.1);
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+    }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+
+    .contact-form .form-control {
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: white;
+    }
+
+        .contact-form .form-control::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+    .profile-illustration {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @@keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+</style>

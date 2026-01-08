@@ -1,0 +1,319 @@
+﻿@model PortFolio.Models.ViewModel.AboutPageViewModel
+@{
+    ViewData["Title"] = Model.PageTitle;
+}
+
+<!-- Hero Section -->
+<section class="hero-section py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8 text-white">
+                <h1 class="display-4 fw-bold">@Model.Name</h1>
+                <h2 class="h3">@Model.Title</h2>
+                <p class="lead mt-3">@Model.PageDescription</p>
+                <div class="mt-4">
+                    <a href="#contact-info" class="btn btn-light me-3">
+                        <i class="fas fa-envelope me-2"></i>Contact Me
+                    </a>
+                    <a href="@Url.Action("Portfolio")" class="btn btn-outline-light">
+                        <i class="fas fa-project-diagram me-2"></i>View Projects
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center">
+                <div class="profile-image mb-3">
+                    <div class="rounded-circle bg-white p-3 d-inline-block">
+                        <img ="@Model.ProfileImageUrl"/>
+                        <div class="rounded-circle bg-light d-flex align-items-center justify-content-center"
+                             style="width: 250px; height: 250px;">
+                            <i class="fas fa-user-tie fa-7x text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Objective & Bio -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <h3 class="card-title mb-4 text-center">Professional Objective</h3>
+                        <p class="card-text fs-5 text-center">@Model.Bio</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Technical Skills</h2>
+
+        <!-- Programming Languages -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="skill-category card h-100">
+                    <div class="card-body">
+                        <h4 class="card-title text-primary">
+                            <i class="fas fa-code me-2"></i>Languages
+                        </h4>
+                        <ul class="list-unstyled">
+                            @foreach (var skill in Model.TechnicalSkills)
+                            {
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>@skill
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frameworks -->
+            <div class="col-md-4 mb-4">
+                <div class="skill-category card h-100">
+                    <div class="card-body">
+                        <h4 class="card-title text-primary">
+                            <i class="fas fa-cogs me-2"></i>Frameworks
+                        </h4>
+                        <ul class="list-unstyled">
+                            @foreach (var skill in Model.FrameworkSkills)
+                            {
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>@skill
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Databases -->
+            <div class="col-md-4 mb-4">
+                <div class="skill-category card h-100">
+                    <div class="card-body">
+                        <h4 class="card-title text-primary">
+                            <i class="fas fa-database me-2"></i>Databases
+                        </h4>
+                        <ul class="list-unstyled">
+                            @foreach (var skill in Model.DatabaseSkills)
+                            {
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>@skill
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Row of Skills -->
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="skill-category card h-100">
+                    <div class="card-body">
+                        <h4 class="card-title text-primary">
+                            <i class="fas fa-paint-brush me-2"></i>Frontend
+                        </h4>
+                        <ul class="list-unstyled">
+                            @foreach (var skill in Model.FrontendSkills)
+                            {
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>@skill
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DevOps -->
+            <div class="col-md-4 mb-4">
+                <div class="skill-category card h-100">
+                    <div class="card-body">
+                        <h4 class="card-title text-primary">
+                            <i class="fas fa-cloud me-2"></i>DevOps & Tools
+                        </h4>
+                        <ul class="list-unstyled">
+                            @foreach (var skill in Model.DevopsSkills)
+                            {
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>@skill
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soft Skills -->
+            <div class="col-md-4 mb-4">
+                <div class="skill-category card h-100">
+                    <div class="card-body">
+                        <h4 class="card-title text-primary">
+                            <i class="fas fa-users me-2"></i>Soft Skills
+                        </h4>
+                        <ul class="list-unstyled">
+                            @foreach (var skill in Model.SoftSkills)
+                            {
+                                <li class="mb-2">
+                                    <i class="fas fa-check text-success me-2"></i>@skill
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Information -->
+<section id="contact-info" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Contact Information</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="contact-detail card h-100 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="contact-icon mb-3">
+                            <i class="fas fa-envelope fa-3x text-primary"></i>
+                        </div>
+                        <h4>Email</h4>
+                        <p class="fs-5">@Model.Email</p>
+                        <a href="mailto:@Model.Email" class="btn btn-outline-primary">
+                            <i class="fas fa-paper-plane me-2"></i>Send Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="contact-detail card h-100 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="contact-icon mb-3">
+                            <i class="fas fa-phone fa-3x text-primary"></i>
+                        </div>
+                        <h4>Phone</h4>
+                        <p class="fs-5">@Model.Phone</p>
+                        <a href="tel:@Model.Phone" class="btn btn-outline-primary">
+                            <i class="fas fa-phone me-2"></i>Call Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="contact-detail card h-100 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="contact-icon mb-3">
+                            <i class="fas fa-map-marker-alt fa-3x text-primary"></i>
+                        </div>
+                        <h4>Location</h4>
+                        <p class="fs-5">@Model.Location</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="contact-detail card h-100 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="contact-icon mb-3">
+                            <i class="fab fa-linkedin fa-3x text-primary"></i>
+                        </div>
+                        <h4>LinkedIn</h4>
+                        <p class="fs-5">@Model.LinkedIn</p>
+                        <a href="https://@Model.LinkedIn" target="_blank" class="btn btn-outline-primary">
+                            <i class="fab fa-linkedin me-2"></i>View Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Summary -->
+<section class="py-5 bg-dark text-white">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-4">
+                <div class="experience-stat">
+                    <h2 class="display-4 fw-bold">2+</h2>
+                    <p>Years Experience</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="experience-stat">
+                    <h2 class="display-4 fw-bold">50+</h2>
+                    <p>Projects Completed</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="experience-stat">
+                    <h2 class="display-4 fw-bold">30%</h2>
+                    <p>Performance Improvement</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="experience-stat">
+                    <h2 class="display-4 fw-bold">100%</h2>
+                    <p>Client Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .skill-category {
+        transition: transform 0.3s ease;
+    }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+    .contact-detail {
+        transition: transform 0.3s ease;
+    }
+
+        .contact-detail:hover {
+            transform: translateY(-5px);
+        }
+
+    .experience-stat {
+        padding: 20px;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.1);
+        transition: background 0.3s ease;
+    }
+
+        .experience-stat:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+    .profile-image {
+        position: relative;
+    }
+
+        .profile-image::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px dashed rgba(255,255,255,0.5);
+            border-radius: 50%;
+        }
+</style>

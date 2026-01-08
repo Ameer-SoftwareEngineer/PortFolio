@@ -1,0 +1,157 @@
+﻿@model PortFolio.Models.ViewModel.WorkExperiencePageViewModel
+@{
+    ViewData["Title"] = Model.PageTitle;
+}
+
+<section class="hero-section bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold">Professional Journey</h1>
+                <p class="lead">@Model.PageDescription</p>
+@*                 <p>Explore my work experience, educational background and professional certifications in software development.</p>
+ *@            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="mb-5 text-center">Work Experience</h2>
+        <div class="timeline">
+            @foreach (var experience in Model.WorkExperiences)
+            {
+                <div class="timeline-item">
+                    <div class="timeline-icon bg-primary">
+                        <i class="fas fa-briefcase text-white"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap">
+                            <h3 class="mb-1">@experience.Title</h3>
+                            <span class="badge bg-secondary">@experience.Period</span>
+                        </div>
+                        <div class="timeline-meta mb-3">
+                            <span class="badge bg-light text-dark">
+                                <i class="fas fa-building me-1"></i>@experience.Company
+                            </span>
+                        </div>
+                        <p class="mb-0">@experience.Description</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="mb-5 text-center">Education</h2>
+        <div class="row justify-content-center">
+            @foreach (var education in Model.Educations)
+            {
+                <div class="col-md-8">
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h4 class="card-title text-primary">@education.Degree</h4>
+                                <span class="badge bg-secondary">@education.Period</span>
+                            </div>
+                            <h5 class="card-subtitle mb-3">
+                                <i class="fas fa-university me-2"></i>@education.Institution
+                            </h5>
+                            @if (!string.IsNullOrEmpty(education.Description))
+                            {
+                                <p class="card-text">@education.Description</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="mb-5 text-center">Certifications</h2>
+        <div class="row">
+            @foreach (var certification in Model.Certifications)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100 shadow-sm border-primary">
+                        <div class="card-body text-center">
+                            <div class="cert-icon mb-3">
+                                <i class="fas fa-certificate fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">@certification.Title</h5>
+                            <p class="card-subtitle mb-2 text-muted">@certification.Issuer</p>
+                            <span class="badge bg-secondary mb-3">@certification.Year</span>
+                            @if (!string.IsNullOrEmpty(certification.Description))
+                            {
+                                <p class="card-text">@certification.Description</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+        padding-left: 50px;
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 40px;
+    }
+
+    .timeline-icon {
+        position: absolute;
+        left: -70px;
+        top: 0;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        z-index: 2;
+    }
+
+    .timeline-content {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        border-left: 4px solid #007bff;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 35px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #007bff;
+    }
+
+    .cert-icon {
+        transition: transform 0.3s ease;
+    }
+
+        .cert-icon:hover {
+            transform: scale(1.1);
+        }
+
+    .hero-section {
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    }
+</style>

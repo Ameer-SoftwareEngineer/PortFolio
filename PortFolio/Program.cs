@@ -7,43 +7,26 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// CONFIGURATION BASED ON ENVIRONMENT
+// ✅ CRITICAL FIX: FORCE MOCK DATA IN PRODUCTION
 if (builder.Environment.IsDevelopment())
 {
-    // Development - Use local SQL Server
+    // Development: Use database
     builder.Services.AddDbContext<ApplicationDbContext>(options =>
         options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+    builder.Services.AddScoped<IPortfolioRepository, PortfolioRepository>();
+    Console.WriteLine("🔧 Development mode: Using database");
 }
 else
 {
-    // Production - Use Azure SQL with retry logic
-    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-
-    if (!string.IsNullOrEmpty(connectionString))
-    {
-        builder.Services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlServer(connectionString,
-                sqlServerOptions => sqlServerOptions.EnableRetryOnFailure(
-                    maxRetryCount: 5,
-                    maxRetryDelay: TimeSpan.FromSeconds(30),
-                    errorNumbersToAdd: null)));
-
-        Console.WriteLine("✅ Azure SQL configured for production");
-    }
-    else
-    {
-        // Fallback to in-memory data
-        Console.WriteLine("⚠️ No connection string found, using mock data");
-        builder.Services.AddSingleton<IPortfolioRepository, MockDataService>();
-    }
+    // Production: FORCE MOCK DATA (NO DATABASE)
+    builder.Services.AddSingleton<IPortfolioRepository, MockDataService>();
+    Console.WriteLine("🚀 Production mode: Using mock data (NO DATABASE)");
 }
-
-// Register repository
-builder.Services.AddScoped<IPortfolioRepository, PortfolioRepository>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline
+// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -62,5 +45,8 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+// Test endpoint
+app.MapGet("/ping", () => "Website is working! " + DateTime.Now);
 
 app.Run();

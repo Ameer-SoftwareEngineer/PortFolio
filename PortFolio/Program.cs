@@ -46,7 +46,14 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-// Test endpoint
-app.MapGet("/ping", () => "Website is working! " + DateTime.Now);
+// Test endpoints
+app.MapGet("/ping", () => "✅ Website is working! " + DateTime.Now);
+app.MapGet("/health", () => Results.Json(new
+{
+    status = "healthy",
+    timestamp = DateTime.Now,
+    environment = app.Environment.EnvironmentName
+,
+}));
 
 app.Run();
